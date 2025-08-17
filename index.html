@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Provida Engenharia de Segurança do Trabalho</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0A400C;
+            --primary-light: #1a6b1e;
+            --secondary-color: #f8f9fa;
+            --accent-color: #FFC107;
+            --text-color: #333;
+            --light-text: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 80px;
+            transition: height 0.3s;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 20px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            border: none;
+            font-size: 0.95rem;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-light);
+        }
+        
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(#0a400ccc, rgba(10, 64, 12, 0.8)), url('https://images.unsplash.com/photo-1581093450021-4a7360e9a7d0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            color: var(--light-text);
+            text-align: center;
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+        
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background-color: var(--secondary-color);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 280px;
+            text-align: center;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .image {
+            flex: 1;
+            min-width: 280px;
+            max-width: 500px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Services */
+        .services {
+            padding: 80px 0;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .service-img {
+            height: 180px;
+            overflow: hidden;
+        }
+        
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .service-card:hover .service-img img {
+            transform: scale(1.1);
+        }
+        
+        .service-content {
+            padding: 20px;
+        }
+        
+        .service-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--primary-color);
+        }
+        
+        .service-content p {
+            font-size: 0.95rem;
+        }
+        
+        /* CTA */
+        .cta {
+            background: linear-gradient(rgba(10, 64, 12, 0.9), rgba(10, 64, 12, 0.9)), url('https://www.erplan.com.br/wp-content/uploads/2024/11/quando-a-seguranca-no-trabalho-encontra-a-inovacao-explorando-ferramentas-disruptivas.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0;
+            text-align: center;
+            color: white;
+        }
+        
+        .cta h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Contact */
+        .contact {
+            padding: 80px 0;
+            background-color: var(--secondary-color);
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+        
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .contact-info p {
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .contact-icon {
+            background-color: var(--primary-color);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            flex-shrink: 0;
+            font-size: 0.9rem;
+        }
+        
+        .contact-item h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        
+        .contact-item p {
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+        }
+        
+        .contact-form textarea {
+            height: 130px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links li {
+            margin: 0 10px 10px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .footer-links a:hover {
+            opacity: 0.8;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            margin: 0 8px;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent-color);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 15px;
+            font-size: 0.85rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .nav-links li {
+                margin-left: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .about-content {
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 80px);
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 40px 20px;
+                transition: left 0.3s ease;
+                box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .logo img {
+                height: 70px;
+            }
+            
+            .hero {
+                padding-top: 70px;
+                min-height: 500px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .about-text p, .cta p, .contact-info p {
+                font-size: 1rem;
+            }
+            
+            .service-content h3 {
+                font-size: 1.2rem;
+            }
+            
+            .cta h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .logo img {
+                height: 60px;
+            }
+            
+            .hero {
+                min-height: 450px;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.6rem;
+            }
+            
+            .about-text, .image {
+                min-width: 100%;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .contact-icon {
+                margin-bottom: 8px;
+            }
+
+            .contact-form{
+                margin-right: 30px;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+            }
+            
+            .footer-links li {
+                margin: 5px 0;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero h2 {
+                font-size: 1.6rem;
+            }
+            
+            .hero p {
+                font-size: 0.95rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.5rem;
+            }
+            
+            .about-text p, .cta p, .contact-info p {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <img src="img/PROVIDA.png" alt="Provida Engenharia Logo">
+                </div>
+                <div class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#mission">Sobre</a></li>
+                    <li><a href="#services">Serviços</a></li>
+                    <li><a href="#history">Propósito</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                    <li><a href="#local">Local</a></li>
+                </ul>
+               
+            </nav>
+        </div>
+    </header>
+
+    
+    <section class="hero" id="home" data-aos="fade">
+        <div class="container">
+            <div class="hero-content">
+                <h2 data-aos="fade-up" data-aos-delay="200">Segurança do Trabalho com Excelência</h2>
+                <p data-aos="fade-up" data-aos-delay="400">Protegendo vidas e transformando ambientes de trabalho através de soluções inovadoras em segurança ocupacional.</p>
+                <a href="#services" class="btn" data-aos="fade-up" data-aos-delay="600">Nossos Serviços</a>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="about" id="mission">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Nossa Missão</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text" data-aos="fade">
+                    <p>Nossa missão é promover saúde, segurança e bem-estar no ambiente de trabalho, atuando de forma proativa e estratégica para oferecer soluções personalizadas, inovadoras e eficazes. Comprometemo-nos a prevenir riscos ocupacionais, assegurar condições laborais saudáveis e garantir qualidade de vida e satisfação aos colaboradores.</p>
+                    <p>Além disso, buscamos fortalecer a cultura organizacional, otimizar processos e impulsionar a produtividade, contribuindo para o crescimento sustentável e a excelência operacional das empresas. Através de tecnologia, capacitação contínua e práticas modernas, criamos ambientes mais seguros, inclusivos e motivadores, alinhados com as necessidades do mercado e os valores da sua organização.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Nossos Serviços</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-img">
+                        <img src="https://www.teraambiental.com.br/hubfs/Tera_imagem_artigo_junho_%232.png" alt="PPRA">
+                    </div>
+                    <div class="service-content">
+                        <h3>PPRA - Programa de Prevenção de Riscos Ambientais</h3>
+                        <p>Elaboração e implementação do PPRA, identificando, avaliando e controlando riscos ambientais no ambiente de trabalho.</p>
+                    </div>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-img">
+                        <img src="https://cdn.bitrix24.com.br/b13297687/landing/284/28463f5e7b83c6c6ed55823e4f357059/PCMSO_1x.jpg" alt="PCMSO">
+                    </div>
+                    <div class="service-content">
+                        <h3>PCMSO - Programa de Controle Médico de Saúde Ocupacional</h3>
+                        <p>Desenvolvimento do PCMSO com acompanhamento da saúde dos trabalhadores, prevenindo e detectando precocemente doenças ocupacionais.</p>
+                    </div>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="service-img">
+                        <img src="https://quarkrh.com.br/wp-content/uploads/2025/04/equipamentos-de-seguranca-1024x577.webp" alt="LTCAT">
+                    </div>
+                    <div class="service-content">
+                        <h3>Gestão de EPIs</h3>
+                        <p>Orientação e controle no fornecimento, uso e manutenção dos Equipamentos de Proteção Individual.</p>
+                    </div>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-img">
+                        <img src="https://pepconsultoria.com/img/site/1044/m/3849658.jpg" alt="Cursos">
+                    </div>
+                    <div class="service-content">
+                        <h3>Treinamentos e Capacitações</h3>
+                        <p>Cursos de NRs, primeiros socorros, combate a incêndio, espaço confinado e outros treinamentos obrigatórios.</p>
+                    </div>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-img">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxrnGbQadUl8rJOnRCS7kCY01e9gvfTn0_uQ&s" alt="Consultoria">
+                    </div>
+                    <div class="service-content">
+                        <h3>Consultoria em Segurança do Trabalho</h3>
+                        <p>Acompanhamento técnico permanente para adequação às normas regulamentadoras e legislação trabalhista.</p>
+                    </div>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="service-img">
+                        <img src="https://segurancadotrabalhoacz.com.br/wp-content/uploads/2015/10/mapa-de-risco-1.jpg" alt="Projetos">
+                    </div>
+                    <div class="service-content">
+                        <h3>Mapeamento de Riscos</h3>
+                        <p> Identificação e avaliação de riscos no ambiente laboral, com medidas preventivas adequadas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta" id="history" data-aos="fade">
+        <div class="container">
+            <h2 data-aos="fade-up">Provida Engenharia: Transformando Ambientes de Trabalho com Segurança, Inovação e Proteção à Vida</h2>
+            <p data-aos="fade-up" data-aos-delay="200"></p>A Provida Engenharia de Segurança do Trabalho nasceu do propósito de transformar ambientes de trabalho em locais mais seguros e humanos. Criada por profissionais apaixonados pela prevenção de riscos, a empresa surgiu da percepção de que muitas organizações precisavam de apoio especializado para cumprir as normas e, principalmente, proteger a vida de seus colaboradores. Desde então, seguimos crescendo com ética, responsabilidade e dedicação, sempre oferecendo soluções personalizadas que unem experiência técnica e inovação.</p>
+        </div>
+    </section>
+
+    <section class="about" id="local">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Onde Atuamos?</h2>
+            </div>
+
+            <div class="about-content">
+                <img class="image" src="img/ProvidaLocal.jpeg" alt="Provida Local">
+                <div class="about-text" data-aos="fade">
+                    <p>Rua Benedito Costa Braga, Pedregulho - nº 123</p>
+                    <p>Guaratinguetá</p>
+                    <p>São Paulo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+   
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Contato</h2>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info" data-aos="fade">
+                    <h3>Fale Conosco</h3>
+                    <p>Estamos prontos para atender suas necessidades em segurança do trabalho com excelência e comprometimento.</p>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4>Telefone</h4>
+                            <p>(12) 99120-3721</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>contato@providaengenharia.com.br</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <div>
+                            <h4>Instagram</h4>
+                            <p>@provida_st</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <input type="text" placeholder="Seu Nome" required>
+                        <input type="email" placeholder="Seu Email" required>
+                        <input type="tel" placeholder="Seu Telefone">
+                        <textarea placeholder="Sua Mensagem" required></textarea>
+                        <button type="submit" class="btn">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <footer>
+        <div class="container">
+            <div class="footer-logo">Provida Engenharia de Segurança do Trabalho</div>
+        </div>
+    </footer>
+
+  
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        
+        // Mobile menu toggle
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+            this.querySelector('i').classList.toggle('fa-bars');
+            this.querySelector('i').classList.toggle('fa-times');
+        });
+        
+        // Close menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.nav-links').classList.remove('active');
+                document.querySelector('.menu-toggle i').classList.remove('fa-times');
+                document.querySelector('.menu-toggle i').classList.add('fa-bars');
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
